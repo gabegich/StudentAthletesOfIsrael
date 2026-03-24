@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apply — Student Athletes of Israel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0a0e1a;
+    --navy2: #0f1628;
+    --blue: #1a3a6b;
+    --gold: #c9a84c;
+    --gold-light: #e8c87a;
+    --white: #f5f3ee;
+    --grey: #8a8f9e;
+    --card-bg: #111827;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: linear-gradient(to bottom, rgba(10,14,26,0.98), transparent);
+    backdrop-filter: blur(6px);
+  }
+  .nav-logo {
+    display: flex; align-items: center;
+    text-decoration: none; flex-shrink: 0;
+    transition: opacity 0.2s;
+  }
+  .nav-logo:hover { opacity: 0.85; }
+  .nav-wordmark { display: flex; flex-direction: column; line-height: 1; }
+  .nav-wordmark-sai {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.6rem; letter-spacing: 0.06em;
+    color: var(--white); text-transform: uppercase;
+  }
+  .nav-wordmark-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 0.62rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold); margin-top: 2px;
+  }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.12em;
+    text-transform: uppercase; text-decoration: none;
+    color: var(--white); opacity: 0.8;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 0.14em;
+    text-transform: uppercase; text-decoration: none;
+    background: var(--gold); color: var(--navy);
+    padding: 0.6rem 1.5rem; border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer;
+    padding: 0.5rem; z-index: 101;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--gold); transition: transform 0.3s, opacity 0.3s;
+  }
+  .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── HERO ── */
+  .apply-hero {
+    min-height: 40vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 3rem;
+    background: var(--navy);
+  }
+  .apply-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 0.8rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .apply-hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(3rem, 8vw, 5rem);
+    text-transform: uppercase; color: var(--white);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .apply-hero p {
+    font-size: 1rem; color: rgba(245,243,238,0.7);
+    max-width: 500px; line-height: 1.6;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    position: sticky; top: 60px; z-index: 50;
+    background: var(--navy);
+    border-bottom: 1px solid var(--border);
+    padding: 1.4rem 2rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .progress-track {
+    display: flex; align-items: center;
+    max-width: 600px; width: 100%;
+  }
+  .progress-step {
+    display: flex; flex-direction: column; align-items: center;
+    flex: 0 0 auto; position: relative; z-index: 1;
+  }
+  .progress-circle {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 2px solid var(--grey);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.8rem; color: var(--grey);
+    background: var(--navy);
+    transition: border-color 0.35s, color 0.35s, background 0.35s;
+  }
+  .progress-step.active .progress-circle,
+  .progress-step.completed .progress-circle {
+    border-color: var(--gold); color: var(--gold);
+  }
+  .progress-step.completed .progress-circle {
+    background: rgba(201,168,76,0.12);
+  }
+  .progress-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--grey);
+    margin-top: 0.5rem; white-space: nowrap;
+    transition: color 0.35s;
+  }
+  .progress-step.active .progress-label,
+  .progress-step.completed .progress-label {
+    color: var(--gold);
+  }
+  .progress-line {
+    flex: 1; height: 2px; background: var(--grey);
+    margin: 0 0.5rem; margin-bottom: 1.4rem;
+    transition: background 0.35s;
+  }
+  .progress-line.active {
+    background: var(--gold);
+  }
+
+  /* ── FORM AREA ── */
+  .form-wrapper {
+    max-width: 700px; width: 100%;
+    margin: 0 auto;
+    padding: 2rem 2rem 6rem;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.8rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 2rem; padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .form-section {
+    margin-bottom: 3rem;
+  }
+
+  /* ── FORM FIELDS ── */
+  .form-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  .form-group {
+    display: flex; flex-direction: column; margin-bottom: 1.2rem;
+  }
+  .form-row .form-group { margin-bottom: 0; }
+
+  label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 0.8rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--grey);
+    margin-bottom: 0.5rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400; font-size: 0.9rem;
+    padding: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%238a8f9e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    padding-right: 2.5rem;
+  }
+  select option {
+    background: var(--card-bg); color: var(--white);
+  }
+  textarea { resize: vertical; min-height: 100px; }
+
+  /* ── TOGGLE CHIPS ── */
+  .chip-group {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+  }
+  .chip-group input[type="radio"] {
+    position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0;
+  }
+  .chip-label {
+    padding: 0.6rem 1.4rem;
+    border: 1.5px solid var(--border);
+    border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.8rem;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--grey);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+    user-select: none;
+  }
+  .chip-label:hover {
+    border-color: rgba(201,168,76,0.5);
+  }
+  .chip-group input[type="radio"]:checked + .chip-label {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.12);
+    color: var(--gold);
+  }
+
+  /* ── CHAR COUNTER ── */
+  .char-counter {
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.75rem; color: var(--grey);
+    text-align: right; margin-top: 0.3rem;
+  }
+
+  /* ── SUBMIT BUTTON ── */
+  .submit-btn {
+    width: 100%;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.95rem; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--gold); color: var(--navy);
+    padding: 1.1rem; border: none; border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .submit-btn:hover {
+    background: var(--gold-light); transform: translateY(-2px);
+  }
+
+  /* ── CONFIRMATION ── */
+  .confirmation {
+    display: none;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+  .confirmation h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: clamp(2rem, 5vw, 3rem);
+    text-transform: uppercase; color: var(--gold);
+    line-height: 1.1; margin-bottom: 1.2rem;
+  }
+  .confirmation p {
+    font-size: 1.05rem; color: rgba(245,243,238,0.7);
+    line-height: 1.7; max-width: 480px; margin: 0 auto;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .scroll-reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  }
+  .scroll-reveal.revealed { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem; max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;
+  }
+  .footer-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.3rem; letter-spacing: 0.04em; color: var(--white);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.82rem; color: var(--grey); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.78rem; color: var(--grey); }
+  .footer-social { display: flex; gap: 0.8rem; align-items: center; }
+  .social-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 2.2rem; height: 2.2rem;
+    border: 1px solid var(--border); border-radius: 3px;
+    color: var(--grey); text-decoration: none;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .social-icon:hover { color: var(--gold); border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  /* ── RESPONSIVE: TABLET ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .hamburger { display: flex; }
+    .nav-links {
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      background: rgba(10,14,26,0.98);
+      backdrop-filter: blur(12px);
+      padding: 0 1.5rem; gap: 0;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .nav-links.open { max-height: 600px; padding: 1rem 1.5rem 1.5rem; }
+    .nav-links li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+    .nav-links li:last-child { border-bottom: none; }
+    .nav-links a { font-size: 1rem; display: block; }
+    .nav-cta { display: none; }
+    footer { flex-direction: column; text-align: center; }
+  }
+
+  /* ── RESPONSIVE: MOBILE ── */
+  @media (max-width: 480px) {
+    .apply-hero { padding: 6rem 1rem 2rem; min-height: 32vh; }
+    .apply-hero h1 { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+    .form-wrapper { padding: 1.5rem 1rem 4rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .progress-bar { padding: 1rem 0.8rem; top: 52px; }
+    .progress-label { font-size: 0.58rem; letter-spacing: 0.08em; }
+    .progress-circle { width: 26px; height: 26px; font-size: 0.7rem; }
+    .progress-line { margin: 0 0.25rem; margin-bottom: 1.2rem; }
+    footer { padding: 2rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="sai-website (10).html">
+    <div class="nav-wordmark">
+      <div class="nav-wordmark-sai">SAI</div>
+      <div class="nav-wordmark-sub">Student Athletes of Israel</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="sai-website (10).html#about">About</a></li>
+    <li><a href="sai-website (10).html#athletes">For Athletes</a></li>
+    <li><a href="athletes.html">Our Athletes</a></li>
+    <li><a href="sai-website (10).html#timeline">Timeline</a></li>
+    <li><a href="sai-website (10).html#partners">Partners</a></li>
+    <li><a href="sai-website (10).html#press">Press</a></li>
+    <li><a href="sai-website (10).html#invest">Invest</a></li>
+    <li><a href="sai-website (10).html#contact">Contact</a></li>
+    <li><a href="apply.html">Apply</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="nav-cta" href="sai-website (10).html#invest">Support SAI</a>
+</nav>
+
+<!-- HERO -->
+<section class="apply-hero">
+  <div class="apply-eyebrow">Cohort 1 &middot; Fall 2026</div>
+  <h1>Apply to SAI</h1>
+  <p>Applications are reviewed on a rolling basis. We will contact you within 14 days.</p>
+</section>
+
+<!-- FORM AREA -->
+<div id="form-area">
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar" id="progress-bar">
+    <div class="progress-track">
+      <div class="progress-step active" data-step="1">
+        <div class="progress-circle">1</div>
+        <div class="progress-label">Personal Info</div>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-step="2">
+        <div class="progress-circle">2</div>
+        <div class="progress-label">Athletic Profile</div>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-step="3">
+        <div class="progress-circle">3</div>
+        <div class="progress-label">Academic</div>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-step="4">
+        <div class="progress-circle">4</div>
+        <div class="progress-label">Motivation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <form id="apply-form" class="form-wrapper" novalidate>
+
+    <!-- SECTION 1: PERSONAL INFO -->
+    <div class="form-section scroll-reveal" data-section="1" id="section-personal">
+      <div class="section-tag">Personal Info</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first-name">First Name</label>
+          <input type="text" id="first-name" name="first-name" required />
+        </div>
+        <div class="form-group">
+          <label for="last-name">Last Name</label>
+          <input type="text" id="last-name" name="last-name" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="city">City / Region</label>
+        <input type="text" id="city" name="city" />
+      </div>
+      <div class="form-group">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" />
+      </div>
+    </div>
+
+    <!-- SECTION 2: ATHLETIC PROFILE -->
+    <div class="form-section scroll-reveal" data-section="2" id="section-athletic">
+      <div class="section-tag">Athletic Profile</div>
+      <div class="form-group">
+        <label for="sport">Sport</label>
+        <input type="text" id="sport" name="sport" required />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <div class="chip-group" data-chip-group="category">
+          <input type="radio" id="cat-olympic" name="category" value="Olympic" />
+          <label class="chip-label" for="cat-olympic">Olympic</label>
+          <input type="radio" id="cat-paralympic" name="category" value="Paralympic" />
+          <label class="chip-label" for="cat-paralympic">Paralympic</label>
+          <input type="radio" id="cat-neither" name="category" value="Neither" />
+          <label class="chip-label" for="cat-neither">Neither</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>National Team Member?</label>
+        <div class="chip-group" data-chip-group="national-team">
+          <input type="radio" id="nt-yes" name="national-team" value="Yes" />
+          <label class="chip-label" for="nt-yes">Yes</label>
+          <input type="radio" id="nt-no" name="national-team" value="No" />
+          <label class="chip-label" for="nt-no">No</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="comp-level">Highest Competitive Level Achieved</label>
+        <select id="comp-level" name="comp-level">
+          <option value="" disabled selected>Select level</option>
+          <option value="National">National</option>
+          <option value="Regional">Regional</option>
+          <option value="International">International</option>
+          <option value="Olympic/Paralympic">Olympic/Paralympic</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="athletic-bio">Brief Athletic Bio</label>
+        <textarea id="athletic-bio" name="athletic-bio" maxlength="300"></textarea>
+        <div class="char-counter"><span id="bio-count">0</span> / 300</div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: ACADEMIC -->
+    <div class="form-section scroll-reveal" data-section="3" id="section-academic">
+      <div class="section-tag">Academic</div>
+      <div class="form-group">
+        <label for="university">Desired University</label>
+        <select id="university" name="university">
+          <option value="" disabled selected>Select university</option>
+          <option value="Bar-Ilan University">Bar-Ilan University</option>
+          <option value="Hebrew University">Hebrew University</option>
+          <option value="Tel Aviv University">Tel Aviv University</option>
+          <option value="Technion">Technion</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="field-of-study">Desired Field of Study</label>
+        <input type="text" id="field-of-study" name="field-of-study" />
+      </div>
+      <div class="form-group">
+        <label for="start-date">Expected Start Date</label>
+        <select id="start-date" name="start-date">
+          <option value="" disabled selected>Select term</option>
+          <option value="Fall 2026">Fall 2026</option>
+          <option value="Spring 2027">Spring 2027</option>
+          <option value="Fall 2027">Fall 2027</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Have You Applied to This University Before?</label>
+        <div class="chip-group" data-chip-group="applied-before">
+          <input type="radio" id="ab-yes" name="applied-before" value="Yes" />
+          <label class="chip-label" for="ab-yes">Yes</label>
+          <input type="radio" id="ab-no" name="applied-before" value="No" />
+          <label class="chip-label" for="ab-no">No</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: MOTIVATION -->
+    <div class="form-section scroll-reveal" data-section="4" id="section-motivation">
+      <div class="section-tag">Motivation</div>
+      <div class="form-group">
+        <label for="why-sai">Why Do You Want to Join SAI?</label>
+        <textarea id="why-sai" name="why-sai" maxlength="500"></textarea>
+        <div class="char-counter"><span id="why-count">0</span> / 500</div>
+      </div>
+      <div class="form-group">
+        <label for="hakalot">What Would You Do With the Academic Accommodations (Hakalot)?</label>
+        <textarea id="hakalot" name="hakalot" maxlength="300"></textarea>
+        <div class="char-counter"><span id="hakalot-count">0</span> / 300</div>
+      </div>
+      <div class="form-group">
+        <label for="hear-about">How Did You Hear About Us?</label>
+        <select id="hear-about" name="hear-about">
+          <option value="" disabled selected>Select one</option>
+          <option value="Social media">Social media</option>
+          <option value="Coach/trainer">Coach/trainer</option>
+          <option value="University">University</option>
+          <option value="Other athlete">Other athlete</option>
+          <option value="Press/media">Press/media</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn">Submit Application &rarr;</button>
+  </form>
+</div>
+
+<!-- CONFIRMATION -->
+<div class="confirmation" id="confirmation">
+  <h2>Thank You</h2>
+  <p>We've received your application. Our team will be in touch within 14 days.</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Student Athletes of <span>Israel</span></div>
+  <div class="footer-links">
+    <a href="sai-website (10).html#about">About</a>
+    <a href="athletes.html">Athletes</a>
+    <a href="apply.html">Apply</a>
+    <a href="faq.html">FAQ</a>
+    <a href="newsletter.html">Newsletter</a>
+    <a href="sai-website (10).html#partners">Partners</a>
+    <a href="sai-website (10).html#invest">Invest</a>
+    <a href="sai-website (10).html#contact">Contact</a>
+  </div>
+  <div class="footer-social">
+    <a class="social-icon" href="https://www.instagram.com/studentathletesofisrael/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="social-icon" href="https://www.linkedin.com/company/student-athletes-of-israel/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+    </a>
+  </div>
+  <div class="footer-copy">&copy; 2026 Student Athletes of Israel. All rights reserved.</div>
+</footer>
+
+<script>
+  // ── HAMBURGER ──
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+
+  // ── CHARACTER COUNTERS ──
+  const counters = [
+    { textarea: 'athletic-bio', counter: 'bio-count' },
+    { textarea: 'why-sai', counter: 'why-count' },
+    { textarea: 'hakalot', counter: 'hakalot-count' }
+  ];
+  counters.forEach(({ textarea, counter }) => {
+    const ta = document.getElementById(textarea);
+    const ct = document.getElementById(counter);
+    ta.addEventListener('input', () => {
+      ct.textContent = ta.value.length;
+    });
+  });
+
+  // ── PROGRESS BAR — IntersectionObserver ──
+  const sections = document.querySelectorAll('.form-section');
+  const steps = document.querySelectorAll('.progress-step');
+  const lines = document.querySelectorAll('.progress-line');
+  let activeSection = 1;
+
+  function updateProgress(sectionNum) {
+    if (sectionNum === activeSection) return;
+    activeSection = sectionNum;
+    steps.forEach((step, i) => {
+      const num = i + 1;
+      step.classList.remove('active', 'completed');
+      if (num < sectionNum) step.classList.add('completed');
+      else if (num === sectionNum) step.classList.add('active');
+    });
+    lines.forEach((line, i) => {
+      line.classList.toggle('active', i < sectionNum - 1);
+    });
+  }
+
+  const progressObserver = new IntersectionObserver((entries) => {
+    let maxRatio = 0;
+    let visibleSection = activeSection;
+    // Find the most visible section
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const num = parseInt(entry.target.dataset.section);
+        if (entry.intersectionRatio > maxRatio) {
+          maxRatio = entry.intersectionRatio;
+          visibleSection = num;
+        }
+      }
+    });
+    // Also check all observed sections for the topmost visible one
+    let topSection = null;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      const viewportMid = window.innerHeight * 0.45;
+      if (rect.top < viewportMid && rect.bottom > 100) {
+        topSection = parseInt(sec.dataset.section);
+      }
+    });
+    if (topSection) updateProgress(topSection);
+  }, { threshold: [0, 0.25, 0.5, 0.75, 1], rootMargin: '-10% 0px -40% 0px' });
+
+  sections.forEach(sec => progressObserver.observe(sec));
+
+  // Fallback scroll listener for more responsive updates
+  window.addEventListener('scroll', () => {
+    let current = 1;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.45) {
+        current = parseInt(sec.dataset.section);
+      }
+    });
+    updateProgress(current);
+  }, { passive: true });
+
+  // ── FORM SUBMISSION ──
+  const form = document.getElementById('apply-form');
+  const formArea = document.getElementById('form-area');
+  const confirmation = document.getElementById('confirmation');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formArea.style.display = 'none';
+    confirmation.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── SCROLL REVEAL ──
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('revealed');
+          }, i * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
+  } else {
+    document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('revealed'));
+  }
+</script>
+</body>
+</html>

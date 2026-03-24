@@ -1141,16 +1141,144 @@
   .delay-3 { animation-delay: 0.45s; }
   .delay-4 { animation-delay: 0.6s; }
 
+  /* ── HAMBURGER ── */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer;
+    padding: 0.5rem; z-index: 101;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--gold); transition: transform 0.3s, opacity 0.3s;
+  }
+  .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .scroll-reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  }
+  .scroll-reveal.revealed { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ── NEWSLETTER BAR ── */
+  .newsletter-bar {
+    background: var(--navy2); border-top: 1px solid var(--border);
+    padding: 3.5rem 4rem; text-align: center;
+  }
+  .newsletter-bar-inner { max-width: 700px; margin: 0 auto; }
+  .newsletter-bar h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.8rem;
+    text-transform: uppercase; color: var(--white); margin-bottom: 0.5rem;
+  }
+  .newsletter-bar p { font-size: 0.95rem; color: var(--grey); margin-bottom: 1.5rem; }
+  .newsletter-bar-form {
+    display: flex; gap: 0.8rem; max-width: 500px; margin: 0 auto;
+  }
+  .newsletter-bar-form input {
+    flex: 1; background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 3px; padding: 0.9rem 1rem; color: var(--white);
+    font-family: 'Barlow', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .newsletter-bar-form input:focus { border-color: var(--gold); }
+  .newsletter-bar-form button {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em;
+    text-transform: uppercase; background: var(--gold); color: var(--navy);
+    border: none; padding: 0.9rem 1.5rem; border-radius: 2px;
+    cursor: pointer; transition: background 0.2s; white-space: nowrap;
+  }
+  .newsletter-bar-form button:hover { background: var(--gold-light); }
+  .newsletter-bar-confirm {
+    font-size: 1.1rem; color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; letter-spacing: 0.08em;
+  }
+
+  /* ── MOBILE TIMELINE ── */
+  .mobile-timeline { display: none; }
+  @media (max-width: 768px) {
+    .track-container { padding: 0; }
+    .track-spacer-top, .track-spacer-bot { display: none; }
+    .track-rail { display: none; }
+    .mobile-timeline {
+      display: flex; flex-direction: column;
+      position: relative; padding-left: 2.5rem;
+    }
+    .mobile-timeline::before {
+      content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+      width: 2px; background: var(--gold);
+    }
+    .mobile-timeline-item { position: relative; margin-bottom: 2rem; }
+    .mobile-timeline-item:last-child { margin-bottom: 0; }
+    .mobile-timeline-item::before {
+      content: ''; position: absolute; left: -2.5rem; top: 0.5rem;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--gold); border: 3px solid var(--navy);
+      box-shadow: 0 0 0 2px var(--gold); z-index: 2;
+    }
+    .mobile-timeline-item.future::before {
+      background: var(--navy2); border-color: rgba(201,168,76,0.5);
+      box-shadow: 0 0 0 2px rgba(201,168,76,0.3);
+    }
+    .mobile-timeline-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 6px; padding: 1.2rem 1.4rem;
+    }
+  }
+
+  /* ── RESPONSIVE: TABLET ── */
   @media (max-width: 900px) {
     nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links {
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      background: rgba(10,14,26,0.98);
+      backdrop-filter: blur(12px);
+      padding: 0 1.5rem; gap: 0;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .nav-links.open { max-height: 600px; padding: 1rem 1.5rem 1.5rem; }
+    .nav-links li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+    .nav-links li:last-child { border-bottom: none; }
+    .nav-links a { font-size: 1rem; display: block; }
+    .nav-cta { display: none; }
     section { padding: 5rem 1.5rem; }
-    .about-grid, .contact-grid, .invest-tiers { grid-template-columns: 1fr; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
     .athlete-cards { grid-template-columns: 1fr; }
     .cohort-grid { grid-template-columns: repeat(2, 1fr); }
+    .quotes-grid { grid-template-columns: repeat(2, 1fr); }
+    .press-grid { grid-template-columns: repeat(2, 1fr); }
+    .invest-tiers { grid-template-columns: repeat(2, 1fr); }
     .form-row { grid-template-columns: 1fr; }
-    .hero-stats { gap: 2rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; justify-content: center; }
     footer { flex-direction: column; text-align: center; }
+    .newsletter-bar { padding: 3rem 1.5rem; }
+    .newsletter-bar-form { flex-direction: column; }
+  }
+
+  /* ── RESPONSIVE: MOBILE ── */
+  @media (max-width: 480px) {
+    section { padding: 4rem 1rem; }
+    .cohort-grid { grid-template-columns: 1fr; }
+    .partners-wall { grid-template-columns: 1fr; }
+    .partner-featured { grid-column: auto; }
+    .quotes-grid { grid-template-columns: 1fr; }
+    .press-grid { grid-template-columns: 1fr; }
+    .invest-tiers { grid-template-columns: 1fr; }
+    .hero-h1 { font-size: clamp(3.2rem, 12vw, 5rem); }
+    .hero-stats { flex-direction: column; gap: 1rem; }
+    .hero-content { padding: 0 1rem; }
+    .newsletter-bar { padding: 2.5rem 1rem; }
+    footer { padding: 2rem 1rem; }
   }
 </style>
 </head>
@@ -1173,7 +1301,12 @@
     <li><a href="#press">Press</a></li>
     <li><a href="#invest">Invest</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a href="apply.html">Apply</a></li>
+    <li><a href="faq.html">FAQ</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
   <a class="nav-cta" href="#invest">Support SAI</a>
 </nav>
 
@@ -1443,7 +1576,7 @@
     </div>
   </div>
   <div class="athletes-cta">
-    <a class="btn-primary" href="#contact">Apply to SAI</a>
+    <a class="btn-primary" href="apply.html">Apply to SAI</a>
   </div>
 </section>
 
@@ -1828,6 +1961,58 @@
     </div><!-- end track-rail -->
 
     <div class="track-spacer-bot"></div>
+
+    <!-- Mobile vertical timeline -->
+    <div class="mobile-timeline">
+      <div class="mobile-timeline-item">
+        <div class="mobile-timeline-card">
+          <div class="track-card-date">2023</div>
+          <div class="track-card-title">The Problem Identified</div>
+          <div class="track-card-body">SAI is founded to end the impossible choice Israeli athletes face at 18.</div>
+          <span class="track-card-badge">Founding</span>
+        </div>
+      </div>
+      <div class="mobile-timeline-item">
+        <div class="mobile-timeline-card">
+          <div class="track-card-date">2024</div>
+          <div class="track-card-title">Framework Built</div>
+          <div class="track-card-body">Governance, two-track model, and scholarship structure established. Founding donor secured.</div>
+          <span class="track-card-badge">Operational</span>
+        </div>
+      </div>
+      <div class="mobile-timeline-item">
+        <div class="mobile-timeline-card">
+          <div class="track-card-date">Early 2025</div>
+          <div class="track-card-title">Bar-Ilan MOU Signed</div>
+          <div class="track-card-body">Israel's first formal hakalot framework for elite athletes, co-created with Bar-Ilan University.</div>
+          <span class="track-card-badge">Milestone ✦</span>
+        </div>
+      </div>
+      <div class="mobile-timeline-item">
+        <div class="mobile-timeline-card">
+          <div class="track-card-date">2025 – 2026</div>
+          <div class="track-card-title">Cohort 1 Launch</div>
+          <div class="track-card-body">10 founding athletes recruited. Mentorship program activated. Fall 2026 semester begins.</div>
+          <span class="track-card-badge">In Progress</span>
+        </div>
+      </div>
+      <div class="mobile-timeline-item future">
+        <div class="mobile-timeline-card">
+          <div class="track-card-date">2027</div>
+          <div class="track-card-title">University 2</div>
+          <div class="track-card-body">Replicate at Hebrew University, TAU, or Technion. 30+ athletes across two campuses.</div>
+          <span class="track-card-badge upcoming">Planned</span>
+        </div>
+      </div>
+      <div class="mobile-timeline-item future">
+        <div class="mobile-timeline-card">
+          <div class="track-card-date">2028 – 2030</div>
+          <div class="track-card-title">100+ Athletes</div>
+          <div class="track-card-body">4+ universities. Endowment established. Israel's most credentialed Olympic team ever.</div>
+          <span class="track-card-badge upcoming">Vision</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2098,16 +2283,28 @@
   </div>
 </section>
 
+<!-- NEWSLETTER BAR -->
+<div class="newsletter-bar" id="newsletter-bar">
+  <div class="newsletter-bar-inner">
+    <h3>Stay Updated</h3>
+    <p>Follow SAI's journey to Fall 2026</p>
+    <form class="newsletter-bar-form" id="newsletter-bar-form" onsubmit="return false;">
+      <input type="email" placeholder="your@email.com" required />
+      <button type="submit">Join the Waitlist →</button>
+    </form>
+  </div>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">Student Athletes of <span>Israel</span></div>
   <div class="footer-links">
     <a href="#about">About</a>
-    <a href="#athletes">For Athletes</a>
-    <a href="athletes.html">Our Athletes</a>
-    <a href="#timeline">Timeline</a>
+    <a href="athletes.html">Athletes</a>
+    <a href="apply.html">Apply</a>
+    <a href="faq.html">FAQ</a>
+    <a href="newsletter.html">Newsletter</a>
     <a href="#partners">Partners</a>
-    <a href="#press">Press</a>
     <a href="#invest">Invest</a>
     <a href="#contact">Contact</a>
   </div>
@@ -2173,4 +2370,70 @@
       a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
     });
   });
+
+  // ── HAMBURGER NAV ──
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.querySelector('.nav-links');
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+  }
+
+  // ── SCROLL ANIMATIONS ──
+  (function() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const targets = document.querySelectorAll(
+      'section:not(#home), .tier, .quote-card, .press-card, .partner-slot, .partner-featured, .track-card, .pillar, .athlete-card, .card-scene'
+    );
+    targets.forEach(el => el.classList.add('scroll-reveal'));
+
+    // Stagger grid children
+    const grids = [
+      { parent: '.cohort-grid', child: '.card-scene' },
+      { parent: '.quotes-grid', child: '.quote-card' },
+      { parent: '.press-grid', child: '.press-card' },
+      { parent: '.partners-wall', child: '.partner-slot, .partner-featured' },
+      { parent: '.invest-tiers', child: '.tier' },
+      { parent: '.athlete-cards', child: '.athlete-card' },
+      { parent: '.about-pillars', child: '.pillar' }
+    ];
+    grids.forEach(({ parent, child }) => {
+      document.querySelectorAll(parent).forEach(grid => {
+        grid.querySelectorAll(child).forEach((el, i) => {
+          el.style.transitionDelay = (i * 80) + 'ms';
+        });
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    targets.forEach(el => observer.observe(el));
+  })();
+
+  // ── NEWSLETTER BAR ──
+  const nlBarForm = document.getElementById('newsletter-bar-form');
+  if (nlBarForm) {
+    nlBarForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.parentElement.innerHTML = '<p class="newsletter-bar-confirm">You\'re on the list. We\'ll be in touch.</p>';
+    });
+  }
 </script>
+</body>
+</html>
