@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Apply — Student Athletes of Israel</title>
+<title>Apply — Israel Athletes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Assistant:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --navy: #0a0e1a;
-    --navy2: #0f1628;
-    --blue: #1a3a6b;
-    --gold: #c9a84c;
-    --gold-light: #e8c87a;
-    --white: #f5f3ee;
-    --grey: #8a8f9e;
-    --card-bg: #111827;
+    --navy: #001A5C;
+    --navy2: #001240;
+    --blue: #0038B8;
+    --gold: #D4A24A;
+    --gold-light: #e0b865;
+    --white: #F4F1EC;
+    --grey: #666666;
+    --card-bg: #0d1a3d;
     --border: rgba(201,168,76,0.2);
   }
 
@@ -27,7 +27,7 @@
   body {
     background: var(--navy);
     color: var(--white);
-    font-family: 'Barlow', sans-serif;
+    font-family: 'Assistant', sans-serif;
     font-weight: 300;
     overflow-x: hidden;
   }
@@ -48,18 +48,18 @@
   .nav-logo:hover { opacity: 0.85; }
   .nav-wordmark { display: flex; flex-direction: column; line-height: 1; }
   .nav-wordmark-sai {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 900; font-size: 1.6rem; letter-spacing: 0.06em;
     color: var(--white); text-transform: uppercase;
   }
   .nav-wordmark-sub {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 600; font-size: 0.62rem; letter-spacing: 0.2em;
     text-transform: uppercase; color: var(--gold); margin-top: 2px;
   }
   .nav-links { display: flex; gap: 2.4rem; list-style: none; }
   .nav-links a {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 600; font-size: 0.9rem; letter-spacing: 0.12em;
     text-transform: uppercase; text-decoration: none;
     color: var(--white); opacity: 0.8;
@@ -67,14 +67,14 @@
   }
   .nav-links a:hover { opacity: 1; color: var(--gold); }
   .nav-cta {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 700; font-size: 0.85rem; letter-spacing: 0.14em;
     text-transform: uppercase; text-decoration: none;
-    background: var(--gold); color: var(--navy);
-    padding: 0.6rem 1.5rem; border-radius: 2px;
+    background: var(--blue); color: #ffffff;
+    padding: 0.6rem 1.5rem; border-radius: 100px;
     transition: background 0.2s, transform 0.15s;
   }
-  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .nav-cta:hover { background: var(--navy); transform: translateY(-1px); }
 
   /* ── HAMBURGER ── */
   .hamburger {
@@ -100,13 +100,13 @@
     background: var(--navy);
   }
   .apply-eyebrow {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 600; font-size: 0.8rem; letter-spacing: 0.22em;
     text-transform: uppercase; color: var(--gold);
     margin-bottom: 1.2rem;
   }
   .apply-hero h1 {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 900; font-size: clamp(3rem, 8vw, 5rem);
     text-transform: uppercase; color: var(--white);
     line-height: 1; margin-bottom: 1rem;
@@ -136,7 +136,7 @@
     width: 32px; height: 32px; border-radius: 50%;
     border: 2px solid var(--grey);
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 700; font-size: 0.8rem; color: var(--grey);
     background: var(--navy);
     transition: border-color 0.35s, color 0.35s, background 0.35s;
@@ -149,7 +149,7 @@
     background: rgba(201,168,76,0.12);
   }
   .progress-label {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 600; font-size: 0.7rem; letter-spacing: 0.12em;
     text-transform: uppercase; color: var(--grey);
     margin-top: 0.5rem; white-space: nowrap;
@@ -177,7 +177,7 @@
 
   /* ── SECTION HEADER ── */
   .section-tag {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 700; font-size: 0.8rem; letter-spacing: 0.18em;
     text-transform: uppercase; color: var(--gold);
     margin-bottom: 2rem; padding-bottom: 0.8rem;
@@ -199,7 +199,7 @@
   .form-row .form-group { margin-bottom: 0; }
 
   label {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 600; font-size: 0.8rem; letter-spacing: 0.15em;
     text-transform: uppercase; color: var(--grey);
     margin-bottom: 0.5rem;
@@ -213,9 +213,9 @@
   textarea {
     background: var(--card-bg);
     border: 1px solid var(--border);
-    border-radius: 2px;
+    border-radius: 100px;
     color: var(--white);
-    font-family: 'Barlow', sans-serif;
+    font-family: 'Assistant', sans-serif;
     font-weight: 400; font-size: 0.9rem;
     padding: 0.9rem;
     outline: none;
@@ -247,8 +247,8 @@
   .chip-label {
     padding: 0.6rem 1.4rem;
     border: 1.5px solid var(--border);
-    border-radius: 2px;
-    font-family: 'Barlow Condensed', sans-serif;
+    border-radius: 100px;
+    font-family: 'Heebo', sans-serif;
     font-weight: 700; font-size: 0.8rem;
     text-transform: uppercase; letter-spacing: 0.1em;
     color: var(--grey);
@@ -267,7 +267,7 @@
 
   /* ── CHAR COUNTER ── */
   .char-counter {
-    font-family: 'Barlow', sans-serif;
+    font-family: 'Assistant', sans-serif;
     font-size: 0.75rem; color: var(--grey);
     text-align: right; margin-top: 0.3rem;
   }
@@ -275,16 +275,16 @@
   /* ── SUBMIT BUTTON ── */
   .submit-btn {
     width: 100%;
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 700; font-size: 0.95rem; letter-spacing: 0.14em;
     text-transform: uppercase;
-    background: var(--gold); color: var(--navy);
-    padding: 1.1rem; border: none; border-radius: 2px;
+    background: var(--blue); color: #ffffff;
+    padding: 1.1rem; border: none; border-radius: 100px;
     cursor: pointer;
     transition: background 0.2s, transform 0.15s;
   }
   .submit-btn:hover {
-    background: var(--gold-light); transform: translateY(-2px);
+    background: var(--navy); transform: translateY(-2px);
   }
 
   /* ── CONFIRMATION ── */
@@ -296,7 +296,7 @@
     padding: 6rem 2rem;
   }
   .confirmation h2 {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 900; font-size: clamp(2rem, 5vw, 3rem);
     text-transform: uppercase; color: var(--gold);
     line-height: 1.1; margin-bottom: 1.2rem;
@@ -323,12 +323,12 @@
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;
   }
   .footer-logo {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: 'Heebo', sans-serif;
     font-weight: 900; font-size: 1.3rem; letter-spacing: 0.04em; color: var(--white);
   }
   .footer-logo span { color: var(--gold); }
   .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
-  .footer-links a { font-size: 0.82rem; color: var(--grey); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; transition: color 0.2s; }
+  .footer-links a { font-size: 0.82rem; color: var(--grey); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Heebo', sans-serif; font-weight: 600; transition: color 0.2s; }
   .footer-links a:hover { color: var(--gold); }
   .footer-copy { font-size: 0.78rem; color: var(--grey); }
   .footer-social { display: flex; gap: 0.8rem; align-items: center; }
@@ -382,8 +382,8 @@
 <nav>
   <a class="nav-logo" href="sai-website (10).html">
     <div class="nav-wordmark">
-      <div class="nav-wordmark-sai">SAI</div>
-      <div class="nav-wordmark-sub">Student Athletes of Israel</div>
+      <div class="nav-wordmark-sai">ISRAEL ATHLETES</div>
+      <div class="nav-wordmark-sub">ספורטאי ישראל</div>
     </div>
   </a>
   <ul class="nav-links">
@@ -401,13 +401,13 @@
   <button class="hamburger" id="hamburger" aria-label="Toggle menu">
     <span></span><span></span><span></span>
   </button>
-  <a class="nav-cta" href="sai-website (10).html#invest">Support SAI</a>
+  <a class="nav-cta" href="sai-website (10).html#invest">Support Us</a>
 </nav>
 
 <!-- HERO -->
 <section class="apply-hero">
   <div class="apply-eyebrow">Cohort 1 &middot; Fall 2026</div>
-  <h1>Apply to SAI</h1>
+  <h1>Apply to Israel Athletes</h1>
   <p>Applications are reviewed on a rolling basis. We will contact you within 14 days.</p>
 </section>
 
@@ -561,7 +561,7 @@
     <div class="form-section scroll-reveal" data-section="4" id="section-motivation">
       <div class="section-tag">Motivation</div>
       <div class="form-group">
-        <label for="why-sai">Why Do You Want to Join SAI?</label>
+        <label for="why-sai">Why Do You Want to Join Israel Athletes?</label>
         <textarea id="why-sai" name="why-sai" maxlength="500"></textarea>
         <div class="char-counter"><span id="why-count">0</span> / 500</div>
       </div>
@@ -596,7 +596,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Student Athletes of <span>Israel</span></div>
+  <div class="footer-logo">Israel <span>Athletes</span></div>
   <div class="footer-links">
     <a href="sai-website (10).html#about">About</a>
     <a href="athletes.html">Athletes</a>
@@ -615,7 +615,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
     </a>
   </div>
-  <div class="footer-copy">&copy; 2026 Student Athletes of Israel. All rights reserved.</div>
+  <div class="footer-copy">&copy; 2026 Israel Athletes. All rights reserved.</div>
 </footer>
 
 <script>
